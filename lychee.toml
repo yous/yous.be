@@ -39,6 +39,7 @@ exclude = [
   # /2014/12/25/christmasctf-2014-write-up/
   '^http://web-prob\.dkserver\.wo\.tc/letter_4f1ad94372c166c3cb9632ed5041849a/',
   '^http://web-prob\.dkserver\.wo\.tc/sqli_962a035aacf08966ffc7610957ac0c29/',
+  '^http://goo\.gl/ml28eF',
   '^http://988087853',
   '^http://58\.229\.6\.45',
   # /2015/12/30/32c3-ctf-2015-libdroid-write-up/
