@@ -1,22 +1,18 @@
-name: HTML-Proofer
+name: Links
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "0 0 * * 0"
 
 jobs:
-  proof:
+  lychee:
     permissions:
       actions: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '4.0'
-          bundler-cache: true
       - name: Get run ID of CI workflow
         id: get-run-id
         run: |
@@ -36,20 +32,7 @@ jobs:
         run: |
           mkdir _site
           tar -xf artifact.tar -C _site/
-      - name: Restore .htmlproofer
-        id: cache-htmlproofer-restore
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Link Checker
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          path: |
-            tmp/.htmlproofer
-          key: htmlproofer-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: |
-            htmlproofer-${{ runner.os }}
-      - run: bundle exec rake proof
-      - name: Save .htmlproofer
-        if: always() && steps.cache-htmlproofer-restore.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            tmp/.htmlproofer
-          key: ${{ steps.cache-htmlproofer-restore.outputs.cache-primary-key }}
+          args: --root-dir "${{ github.workspace }}/_site" '_site/**/*.html'
