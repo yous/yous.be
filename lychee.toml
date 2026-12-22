@@ -8,10 +8,12 @@ index_files = ["index.html"]
 
 user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36"
 timeout = 20
+accept = ["100..=103", "200..=299", "429"]
 
 remap = [
   # GitHub renders anchors with JavaScript
   '^(https?://github\.com/[^#]+)#.* $1',
+  '^(https://developers\.facebook\.com/[^#]+)#.* $1',
 ]
 
 include_fragments = "anchor-only"
@@ -32,6 +34,8 @@ exclude = [
   '^https://2014\.ghostintheshellcode\.com/inview-324b8fb59c14da0d5ca1fe2c31192d80cec8e155',
   # /2014/03/19/ropasaurusrex-a-primer-on-return-oriented-programming/
   '^https://www\.intel\.com/content/www/us/en/developer/articles/technical/intel-sdm\.html',
+  # /2014/12/07/seccon-ctf-2014-qr-easy-write-up/
+  '^https://www\.ams\.org/samplings/feature-column/fc-2013-02',
   # /2014/12/25/christmasctf-2014-write-up/
   '^http://web-prob\.dkserver\.wo\.tc/letter_4f1ad94372c166c3cb9632ed5041849a/',
   '^http://web-prob\.dkserver\.wo\.tc/sqli_962a035aacf08966ffc7610957ac0c29/',
@@ -47,3 +51,10 @@ exclude = [
 
 [header]
 Accept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+
+# Facebook returns 400 to browser user agents without a browser fingerprint
+[hosts."developers.facebook.com"]
+headers = { "User-Agent" = "curl/8.11.1" }
+
+[hosts."www.facebook.com"]
+headers = { "User-Agent" = "curl/8.11.1" }
